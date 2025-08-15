@@ -1,0 +1,26 @@
+<h2>Crear Tarea</h2>
+
+<form (submit)="guardarCambios()" [formGroup]="form">
+  <mat-form-field appearance="outline">
+    <mat-label>Titulo de la tarea</mat-label>
+    <input matInput [formControl]="form.controls.title" required>
+    <mat-error>{{obtenerErrorTitulo()}}</mat-error>
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Descripcion de la tarea</mat-label>
+    <textarea matInput [formControl]="form.controls.description" required></textarea>
+    <mat-error>{{obtenerErrorTitulo()}}</mat-error>
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Fecha final para realizar la tarea</mat-label>
+    <input matInput [matDatepicker]="datepicker" [formControl]="form.controls.dueDate" required />
+    <mat-datepicker #datepicker/>
+    <mat-datepicker-toggle [for]="datepicker" matSuffix/>
+    <mat-error>{{obtenerErrorTitulo()}}</mat-error>
+  </mat-form-field>
+
+  <div>
+    <button mat-flat-button type="button" (click)="guardarCambios()" [disabled]="form.invalid">Crear Tarea</button>
+    <a mat-stroked-button routerLink="/">Cancelar</a>
+  </div>
+</form>
